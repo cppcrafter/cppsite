@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Удаление фона</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card" id="dropCard" aria-label="Удаление фона с изображения">
+      <header class="card-header">
+        <span class="header-title">УДАЛЕНИЕ ФОНА</span>
+        <span class="header-status" id="headerStatus"></span>
+      </header>
+
+      <div class="card-body">
+        <!-- Start View -->
+        <div id="viewStart" class="start-grid">
+          <div class="preview-box" id="demoPreviewBox" title="Нажмите, чтобы выбрать фото">
+            <img id="demoImage" src="assets/demo.jpg" alt="Пример изображения для удаления фона">
+          </div>
+
+          <div>
+            <p class="eyebrow">ИНСТРУМЕНТ</p>
+            <h1 class="hero-title">Удали фон с любого фото за секунды</h1>
+            <p class="hero-subtitle">Загрузи фото и получи чистый PNG без фона.</p>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-primary" id="btnPickFile">Выбрать фото</button>
+              <button type="button" class="btn btn-secondary" id="btnTryDemo">Тест на примере</button>
+              <select id="modelSelect" class="select-compact" aria-label="Качество модели">
+                <option value="isnet_quint8" selected>Режим: Быстрый (INT8)</option>
+                <option value="isnet_fp16">Режим: Максимальный (FP16)</option>
+              </select>
+            </div>
+
+            <p class="hint-text">PNG, JPG, WebP · перетащи файл сюда или вставь через Ctrl+V</p>
+            <div id="startError" class="error-banner hidden" role="alert"></div>
+          </div>
+        </div>
+
+        <!-- Processing View -->
+        <div id="viewProcessing" class="processing-wrap hidden">
+          <p class="progress-label" id="progressLabel">Подготовка нейросети...</p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-sub" id="progressSub">При первом запуске модель (~40 МБ) кэшируется в браузере</p>
+        </div>
+
+        <!-- Result / Editor View -->
+        <div id="viewResult" class="hidden">
+          <div class="editor-top">
+            <div class="segmented" role="tablist" aria-label="Режим просмотра">
+              <button type="button" class="seg-btn is-active" data-mode="compare" role="tab" aria-selected="true">Сравнение</button>
+              <button type="button" class="seg-btn" data-mode="result" role="tab" aria-selected="false">Результат</button>
+              <button type="button" class="seg-btn" data-mode="original" role="tab" aria-selected="false">Оригинал</button>
+            </div>
+
+            <div class="actions-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnNewFile">Новое фото</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnCopyPng">Копировать</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnDownloadPng">Скачать PNG</button>
+            </div>
+          </div>
+
+          <div class="stage-wrap checkerboard" id="stageWrap">
+            <div class="stage-layer" id="resultLayer">
+              <canvas id="resultCanvas"></canvas>
+            </div>
+            <div class="stage-layer compare-original" id="originalLayer">
+              <img id="originalImg" alt="Оригинальное изображение">
+            </div>
+            <div class="compare-divider" id="compareDivider" aria-label="Разделитель сравнения">
+              <div class="compare-handle" aria-hidden="true">↔</div>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="bg-swatches" role="group" aria-label="Цвет фона">
+              <span class="control-label">Фон:</span>
+              <button type="button" class="swatch swatch-transparent is-active" data-bg="transparent" title="Прозрачный"></button>
+              <button type="button" class="swatch" data-bg="#111110" style="background:#111110" title="Чёрный"></button>
+              <button type="button" class="swatch" data-bg="#ffffff" style="background:#ffffff" title="Белый"></button>
+              <button type="button" class="swatch" data-bg="#c6b8a5" style="background:#c6b8a5" title="Песочный"></button>
+              <input type="color" id="customBgInput" class="color-input" value="#2a2723" title="Свой цвет фона" aria-label="Свой цвет фона">
+            </div>
+
+            <div class="actions-row">
+              <span class="control-label" id="dimensionsInfo"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">сделано cpp при поддержке gemini hydrogen</p>
+  </main>
+
+  <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/bmp" class="hidden">
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
