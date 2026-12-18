@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e15">
+<meta name="description" content="TouchVR — VR-песочница для Android. Бери и вращай предметы рукой, рисуй в воздухе и записывай сцену в 16:9.">
+<link rel="canonical" href="https://cppcrafter.sbs/touchvr/">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/cppcrafter/TouchVR/04620ff09babf64c7b129deebcb970c48141c788/app/src/main/res/drawable-nodpi/touchvr_icon.png">
+<title>TouchVR — VR-песочница для Android</title>
+<style>
+:root{color-scheme:dark;--bg:#100e15;--surface:#17141f;--edge:#30283b;--ink:#f8f5fc;--muted:#c5bacf;--accent:#d3b9ff;--action:#d6bcff;--dark:#25163a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}html,body{margin:0;min-height:100%}body{background:radial-gradient(ellipse 46rem 29rem at 78% 10%,#24182f 0%,transparent 75%),var(--bg);color:var(--ink);line-height:1.55}a{color:inherit}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{width:min(100% - 40px,990px);margin-inline:auto}.top{display:flex;align-items:center;justify-content:space-between;min-height:74px;border-bottom:1px solid var(--edge);gap:12px}.brand{text-decoration:none;font-weight:750;letter-spacing:-.025em;display:inline-flex;align-items:center;gap:10px}.brand::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--accent)}nav{display:flex;gap:20px;color:var(--muted);font-size:.93rem}nav a{text-decoration:none}nav a:hover,.foot a:hover{color:var(--accent)}
+main{padding-block:61px 40px}.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:38px;margin:0 0 48px}.eyebrow{display:inline-block;font-size:.79rem;font-weight:720;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border:1px solid #4a365c;border-radius:8px;background:#241a30;color:var(--accent);margin:0}h1{font-size:clamp(3.6rem,9.2vw,6.5rem);font-weight:780;line-height:1;letter-spacing:-.085em;margin:17px 0 12px}.lead{font-size:clamp(1.18rem,2.5vw,1.62rem);letter-spacing:-.023em;font-weight:650;margin:0 0 10px}.desc{max-width:34rem;color:var(--muted);font-size:1.02rem;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.btn{display:inline-flex;min-height:45px;align-items:center;justify-content:center;gap:9px;padding:10px 16px;border:1px solid #55446a;border-radius:11px;text-decoration:none;font-weight:680;font-size:.94rem}.btn.primary{background:var(--action);border-color:var(--action);color:var(--dark)}.btn.primary:hover{background:#e5d3ff;border-color:#e5d3ff}.btn.secondary{background:#201828;color:var(--ink)}.btn.secondary:hover{background:#32243d}.btn svg{width:16px;height:16px;flex:none}
+.icon-card{display:grid;place-items:center;width:225px;aspect-ratio:1;border:1px solid #493752;border-radius:34px;background:#1b1423;box-shadow:0 22px 68px #0a07118c}.app-icon{width:168px;height:auto;max-width:81%;display:block}.features{border-top:1px solid var(--edge);padding-top:22px}h2{font-size:1.25rem;letter-spacing:-.028em;margin:0 0 16px;font-weight:720}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}.feature{background:var(--surface);border:1px solid var(--edge);padding:18px 17px;border-radius:20px}.feature svg{width:21px;height:21px;display:block;color:var(--accent);margin-bottom:10px}h3{margin:0 0 4px;font-size:1rem;letter-spacing:-.012em}.feature p{font-size:.9rem;color:var(--muted);margin:0}.compat{color:var(--muted);font-size:.87rem;margin:18px 0 0}.foot{border-top:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;color:var(--muted);font-size:.86rem}.foot a{text-underline-offset:3px}
+@media(max-width:650px){main{padding-top:33px}.hero{gap:20px;margin-bottom:31px}.icon-card{width:128px;border-radius:22px}.desc{font-size:.98rem}.grid{grid-template-columns:1fr}.feature{padding:15px}.foot{min-height:65px}}
+@media(max-width:460px){.wrap{width:calc(100% - 32px)}.top{min-height:62px}nav{gap:13px;font-size:.8rem}.hero{display:block;position:relative}.eyebrow{font-size:.71rem}.icon-card{position:absolute;top:3px;right:1px;width:clamp(70px,18.5vw,85px);border-radius:15px}h1{font-size:clamp(3.3rem,14vw,4.2rem);margin:17px 0 13px}.lead{font-size:1.16rem}.actions{margin-top:21px}.foot{gap:8px;font-size:.77rem}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./" aria-label="TouchVR, главная страница проекта">TouchVR</a>
+  <nav aria-label="Ссылки проекта"><a href="https://github.com/cppcrafter/TouchVR">GitHub</a><a href="https://t.me/logovo_vibecoda">Telegram</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="copy">
+      <p class="eyebrow">Android · 1.19.0</p>
+      <h1 id="title">TouchVR</h1>
+      <p class="lead">VR-песочница с трекингом рук.</p>
+      <p class="desc">Бери и вращай предметы щипком, рисуй в воздухе и перемещай окна рукой. Играй в Cardboard или на обычном экране 16:9.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/cppcrafter/TouchVR">Код на GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn secondary" href="https://t.me/logovo_vibecoda">Канал в Telegram <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="icon-card"><img class="app-icon" src="https://raw.githubusercontent.com/cppcrafter/TouchVR/04620ff09babf64c7b129deebcb970c48141c788/app/src/main/res/drawable-nodpi/touchvr_icon.png" alt="Иконка приложения TouchVR" width="168" height="168"></div>
+  </section>
+  <section class="features" aria-labelledby="features">
+    <h2 id="features">Что внутри</h2>
+    <ul class="grid">
+      <li class="feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 5 8-5M12 12.5V21"/></svg><h3>HandLab</h3><p>Хватай кубики и шары, вращай их кистью и пробуй, как они ведут себя на столе.</p></li>
+      <li class="feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M8 15h4"/></svg><h3>Док и окружения</h3><p>Открывай браузер, рисовалку и модели из нижнего дока. Выбирай сцену под настроение.</p></li>
+      <li class="feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg><h3>Запись в 16:9</h3><p>Снимай сцену от первого лица или поставь отдельную камеру, чтобы показать себя со стороны.</p></li>
+    </ul>
+    <p class="compat">Камера иногда ошибается в жестах. Можно использовать совместимый геймпад и режим маркера.</p>
+  </section>
+</main>
+<footer class="wrap foot"><span>TouchVR · Android</span><a href="https://t.me/logovo_vibecoda">@logovo_vibecoda</a></footer>
+</body>
+</html>
